@@ -1,0 +1,28 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Distribución
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Entornos y editores
+.env
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Salidas de ejemplo
+/salida/
+*.step
+*.stp
+
+# PlatformIO y secretos del firmware
+.pio/
+firmware/**/include/secrets.h

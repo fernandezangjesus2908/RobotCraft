@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Tests · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependencias de sistema (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libxkbcommon-dev libwayland-dev libx11-dev libxi-dev \
+            libxcursor-dev libxrandr-dev libxinerama-dev libgl1-mesa-dev
+      - name: Tests del workspace
+        run: cargo test --workspace
+      - name: Compilar la GUI
+        run: cargo build --release -p robotcraft-app
+      - name: Comprobar CLI (Linux)
+        if: runner.os == 'Linux'
+        run: ./target/release/robotcraft --version
+      - name: Comprobar CLI (Windows)
+        if: runner.os == 'Windows'
+        run: .\target\release\robotcraft.exe --version
+
+  cpp:
+    name: Ejemplo C++
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Compilar y ejecutar el ejemplo
+        run: |
+          cargo build --release -p robotcraft-core
+          g++ -std=c++17 -O2 bindings/cpp/example.cpp \
+            -I crates/core/include -L target/release -lrobotcraft_core \
+            "-Wl,-rpath,$PWD/target/release" -o /tmp/robotcraft-cpp
+          /tmp/robotcraft-cpp
+          test -s /tmp/robotcraft-cpp
+
+  python:
+    name: Ejemplo Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Ejemplo Python
+        run: |
+          cargo build --release -p robotcraft-core
+          PYTHONPATH=bindings/python \
+          ROBOTCRAFT_LIB="$PWD/target/release/librobotcraft_core.so" \
+          python3 bindings/python/examples/demo.py /tmp/salida.step
+          test -s /tmp/salida.step
+      - name: Sintaxis del simulador ESP32
+        run: python3 -m py_compile scripts/esp32-simulator.py

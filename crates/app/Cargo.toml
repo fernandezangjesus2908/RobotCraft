@@ -1,0 +1,19 @@
+[package]
+name = "robotcraft-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "GUI de RobotCraft: banco de cinemática robótica y exportación STEP"
+
+[[bin]]
+name = "robotcraft"
+path = "src/main.rs"
+
+[dependencies]
+robotcraft-core = { path = "../core" }
+nalgebra.workspace = true
+eframe.workspace = true
+memory-stats.workspace = true

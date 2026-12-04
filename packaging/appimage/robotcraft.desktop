@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=RobotCraft Studio
+GenericName=Banco de cinemática robótica
+Comment=Prueba cinemática directa e inversa de un robot 6R y exporta piezas STEP
+Exec=robotcraft
+Icon=robotcraft
+Terminal=false
+Categories=Education;Engineering;Science;
+Keywords=robot;robotica;cinematica;ik;fk;step;cad;
+StartupNotify=true
+StartupWMClass=robotcraft

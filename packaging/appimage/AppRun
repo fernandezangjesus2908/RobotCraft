@@ -1,0 +1,9 @@
+#!/bin/sh
+# Punto de entrada de la AppImage de RobotCraft.
+set -eu
+
+SELF="$(readlink -f "$0")"
+HERE="$(dirname "$SELF")"
+export APPDIR="${APPDIR:-$HERE}"
+
+exec "$HERE/usr/bin/robotcraft" "$@"

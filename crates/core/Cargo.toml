@@ -1,0 +1,16 @@
+[package]
+name = "robotcraft-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Núcleo de cinemática y exportación STEP de RobotCraft"
+
+[lib]
+name = "robotcraft_core"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+nalgebra.workspace = true

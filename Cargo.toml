@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+authors = ["RobotCraft contributors"]
+repository = "https://github.com/tu-usuario/robotcraft"
+
+[workspace.dependencies]
+nalgebra = { version = "0.33", default-features = false, features = ["std"] }
+eframe = { version = "0.32.3", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+memory-stats = "1.2"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+debug = false
