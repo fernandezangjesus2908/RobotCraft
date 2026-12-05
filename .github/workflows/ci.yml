@@ -74,3 +74,21 @@ jobs:
           test -s /tmp/salida.step
       - name: Sintaxis del simulador ESP32
         run: python3 -m py_compile scripts/esp32-simulator.py
+
+  firmware:
+    name: Firmware ESP32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: platformio-${{ hashFiles('firmware/esp32/robotcraft_tcp/platformio.ini') }}
+      - name: Instalar PlatformIO
+        run: pip install platformio
+      - name: Compilar firmware
+        working-directory: firmware/esp32/robotcraft_tcp
+        run: pio run

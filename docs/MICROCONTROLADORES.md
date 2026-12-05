@@ -72,6 +72,9 @@ muestra la diferencia entre el objetivo y la telemetría.
   regulador del ESP32.**
 - Servos de 180° (SG90, MG996R, etc.) o drivers adecuados.
 
+El firmware está fijado a `espressif32@6.12.0` y `ESP32Servo@3.2.1`; el CI lo
+compila en cada cambio para detectar incompatibilidades.
+
 ### Configurar
 
 ```bash

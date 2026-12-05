@@ -37,7 +37,7 @@ static const uint16_t SERVER_PORT = 4210;
 static const float JOINT_LIMIT_DEG = 170.0f;
 static const float SLEW_DEG_PER_SEC = 60.0f;
 static const unsigned long STATE_PERIOD_MS = 100;
-static const size_t LINE_MAX = 160;
+static const size_t MAX_LINE_LENGTH = 160;
 
 // Ajusta los pines a tu montaje. Un servo por articulación.
 static const int SERVO_PINS[6] = {13, 12, 14, 27, 26, 25};
@@ -48,7 +48,7 @@ static const float SERVO_TRIM[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 
 WiFiServer server(SERVER_PORT);
 WiFiClient client;
-ESP32Servo servos[6];
+Servo servos[6];
 
 float current_q[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 float target_q[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
@@ -220,7 +220,7 @@ void loop() {
   }
 
   if (!client || !client.connected()) {
-    WiFiClient incoming = server.available();
+    WiFiClient incoming = server.accept();
     if (incoming) {
       stop_client();
       client = incoming;
@@ -245,7 +245,7 @@ void loop() {
       if (c == '\n') {
         handle_line(rx_line);
         rx_line = "";
-      } else if (c != '\r' && rx_line.length() < LINE_MAX) {
+      } else if (c != '\r' && rx_line.length() < MAX_LINE_LENGTH) {
         rx_line += c;
       }
     }

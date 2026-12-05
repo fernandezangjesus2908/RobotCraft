@@ -15,4 +15,5 @@ Primera versión pública de RobotCraft Studio.
   Python basado en `ctypes`.
 - AppImage para Linux y empaquetado portable para Windows.
 - Documentación de arquitectura, STEP, API y compilación en Windows.
-- CI para tests, ejemplos de C++/Python y releases multiplataforma.
+- CI para tests, ejemplos de C++/Python, compilación del firmware ESP32 y
+  releases multiplataforma.
