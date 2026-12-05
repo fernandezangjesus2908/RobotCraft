@@ -6,7 +6,7 @@ probados y documentados.
 ## Preparar el entorno
 
 ```bash
-git clone https://github.com/tu-usuario/robotcraft.git
+git clone https://github.com/fernandezangjesus2908/RobotCraft.git
 cd robotcraft
 cargo test -p robotcraft-core
 cargo build -p robotcraft-app

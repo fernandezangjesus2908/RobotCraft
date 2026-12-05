@@ -39,7 +39,7 @@ el `PATH`.
 ## Compilar la aplicación
 
 ```powershell
-git clone https://github.com/tu-usuario/robotcraft.git
+git clone https://github.com/fernandezangjesus2908/RobotCraft.git
 cd robotcraft
 cargo build --release -p robotcraft-app
 ```
