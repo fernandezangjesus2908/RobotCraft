@@ -57,6 +57,11 @@ En RobotCraft:
 
 El simulador mueve las articulaciones a 90°/s y responde a `STOP`.
 
+![Pestaña Enlace conectada al simulador](img/captura-enlace.png)
+
+En la captura, J3 todavía está en rampa hacia la consigna: la columna **Δ**
+muestra la diferencia entre el objetivo y la telemetría.
+
 ## Flashear el ESP32
 
 ### Requisitos
